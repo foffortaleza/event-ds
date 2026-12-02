@@ -1,0 +1,13 @@
+packages:
+  - "packages/*"
+
+# Executa os scripts com um shell portátil (permite `NODE_ENV=production next build` também no Windows).
+shellEmulator: true
+
+onlyBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - esbuild
+  - sharp
+
+ignoredBuiltDependencies:
+  - "@parcel/watcher"

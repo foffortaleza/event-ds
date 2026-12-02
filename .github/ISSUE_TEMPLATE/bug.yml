@@ -1,0 +1,28 @@
+name: Bug
+description: Algo no pacote ou na documentação não funciona como o Figma descreve.
+labels: ["bug"]
+body:
+  - type: input
+    id: componente
+    attributes:
+      label: Componente ou página
+      placeholder: "Ex.: Button, Input, /fundamentos/cores"
+    validations:
+      required: true
+  - type: textarea
+    id: comportamento
+    attributes:
+      label: O que acontece e o que era esperado
+      description: Inclua o modo (Light/Dark), navegador e, se possível, um print.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      render: tsx
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do pacote
+      placeholder: "@fof-fortaleza/event-ds@1.0.0"

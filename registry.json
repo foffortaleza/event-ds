@@ -1,0 +1,79 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "event-ds",
+  "homepage": "https://www.figma.com/design/gQZ8Ddh0uoVYFqFs5WGHC1/Event-ds",
+  "items": [
+    {
+      "name": "event-ds-tokens",
+      "type": "registry:item",
+      "title": "Event DS — tokens e tema",
+      "description": "tokens.css (variáveis do Figma) e theme.css (Tailwind CSS v4: utilitários, tipografia, sombras e variante dark).",
+      "files": [
+        {
+          "path": "packages/event-ds/src/styles/tokens.css",
+          "type": "registry:file",
+          "target": "~/styles/event-ds/tokens.css"
+        },
+        {
+          "path": "packages/event-ds/src/styles/theme.css",
+          "type": "registry:file",
+          "target": "~/styles/event-ds/theme.css"
+        }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn",
+      "description": "cn() com tailwind-merge ciente dos estilos tipográficos do Event DS.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/event-ds/src/lib/utils.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Botão de ação: primary, secondary, accent e ghost.",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        { "path": "packages/event-ds/src/components/ui/button.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/lib/utils.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Selo informativo em seis tons.",
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        { "path": "packages/event-ds/src/components/ui/badge.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/lib/utils.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Campo de texto com label, helper e erro acessível.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        { "path": "packages/event-ds/src/components/ui/input.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/lib/utils.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "session-card",
+      "type": "registry:ui",
+      "title": "Session Card",
+      "description": "Card de sessão da agenda (inclui Badge e Button).",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority", "clsx", "tailwind-merge"],
+      "files": [
+        { "path": "packages/event-ds/src/components/ui/session-card.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/components/ui/badge.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/components/ui/button.tsx", "type": "registry:ui" },
+        { "path": "packages/event-ds/src/lib/utils.ts", "type": "registry:lib" }
+      ]
+    }
+  ]
+}

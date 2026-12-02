@@ -1,0 +1,23 @@
+name: Lacuna de token
+description: Falta um token para implementar algo do Figma (regra 7 do handoff).
+labels: ["tokens"]
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Onde a lacuna apareceu
+      placeholder: "Ex.: elevação do Session Card em Dark"
+    validations:
+      required: true
+  - type: textarea
+    id: valor
+    attributes:
+      label: Valor usado no Figma
+      description: Effect style, valor solto ou texto da descrição — copie como está no arquivo.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta de token
+      placeholder: "--shadow-card: Light = Shadow/md; Dark = none"

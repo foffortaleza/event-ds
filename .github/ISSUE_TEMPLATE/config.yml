@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Arquivo do design system no Figma
+    url: https://www.figma.com/design/gQZ8Ddh0uoVYFqFs5WGHC1/Event-ds
+    about: Fonte da verdade dos tokens e componentes.

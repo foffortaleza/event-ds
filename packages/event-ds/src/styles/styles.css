@@ -1,0 +1,14 @@
+/*
+ * Event DS — styles.css (pré-compilado)
+ * Para projetos sem Tailwind: tokens + utilitários usados pelos componentes.
+ * Não inclui o preflight (reset) do Tailwind, para não interferir no restante da página.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css";
+@import "./theme.css";
+
+@source "../components";

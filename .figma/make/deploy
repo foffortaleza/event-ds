@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Next.js com output: "export" — o site estático (incluindo o registro shadcn em /r) vai para out/.
+pnpm run build
+[[ -d "out" ]] || {
+  echo "Expected build output at out" >&2
+  exit 1
+}
+figma make deploy --build-dir "out"

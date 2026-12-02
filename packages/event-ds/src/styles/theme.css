@@ -1,0 +1,121 @@
+/*
+ * Event DS — theme.css (Tailwind CSS v4)
+ *
+ * Expõe os tokens semânticos do tokens.css como utilitários Tailwind
+ * (bg-bg-default, text-text-primary, rounded-md, shadow-md, text-h3 ...).
+ * Carregue tokens.css antes deste arquivo, fora de @layer.
+ *
+ * Regras do handoff (Figma › LLM Handoff):
+ * - Componentes usam somente tokens semânticos (--color-*). Primitivas são privadas.
+ * - Light é o padrão em :root; Dark via [data-theme="dark"] no <html>.
+ */
+
+/* Dark: o próprio elemento ou um ancestral com data-theme="dark", exceto dentro de um escopo light aninhado. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="light"] *)));
+
+@theme {
+  /* Remove a paleta, raios, sombras e tamanhos padrão do Tailwind: só valem os do DS. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+
+  /* Grid de 4px: p-4 = var(--space-4) = 1rem. */
+  --spacing: 0.25rem;
+
+  /*
+   * Sombras — effect styles do Figma (Radius & Shadows).
+   * Lacuna: não existem no tokens.css exportado; valores transcritos literalmente.
+   */
+  --shadow-sm: 0 1px 2px rgb(10 10 15 / 8%);
+  --shadow-md: 0 4px 12px -2px rgb(10 10 15 / 8%), 0 2px 4px -1px rgb(10 10 15 / 6%);
+  --shadow-lg: 0 16px 32px -8px rgb(10 10 15 / 12%);
+}
+
+@theme inline {
+  --color-bg-default: var(--color-bg-default);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-bg-muted: var(--color-bg-muted);
+  --color-bg-inverse: var(--color-bg-inverse);
+  --color-surface-card: var(--color-surface-card);
+  --color-brand-default: var(--color-brand-default);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-subtle: var(--color-brand-subtle);
+  --color-accent-default: var(--color-accent-default);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-brand: var(--color-text-brand);
+  --color-text-on-brand: var(--color-text-on-brand);
+  --color-text-on-accent: var(--color-text-on-accent);
+  --color-border-default: var(--color-border-default);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-focus: var(--color-border-focus);
+  --color-feedback-success-bg: var(--color-feedback-success-bg);
+  --color-feedback-success-fg: var(--color-feedback-success-fg);
+  --color-feedback-warning-bg: var(--color-feedback-warning-bg);
+  --color-feedback-warning-fg: var(--color-feedback-warning-fg);
+  --color-feedback-danger-bg: var(--color-feedback-danger-bg);
+  --color-feedback-danger-fg: var(--color-feedback-danger-fg);
+  --color-feedback-danger-border: var(--color-feedback-danger-border);
+
+  --radius-none: var(--radius-none);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Tipografia — estilos nomeados do Figma (bloco TYPOGRAPHY · CSS), copiados literalmente. */
+@utility text-display-xl {
+  font: 700 4rem/4.25rem var(--font-display);
+  letter-spacing: -0.02em;
+}
+@utility text-display-l {
+  font: 700 3rem/3.25rem var(--font-display);
+  letter-spacing: -0.02em;
+}
+@utility text-h1 {
+  font: 700 2.25rem/2.75rem var(--font-display);
+  letter-spacing: -0.01em;
+}
+@utility text-h2 {
+  font: 500 1.75rem/2.25rem var(--font-display);
+  letter-spacing: -0.01em;
+}
+@utility text-h3 {
+  font: 500 1.375rem/1.75rem var(--font-display);
+  letter-spacing: 0em;
+}
+@utility text-body-l {
+  font: 400 1.125rem/1.75rem var(--font-sans);
+  letter-spacing: 0em;
+}
+@utility text-body-m {
+  font: 400 1rem/1.5rem var(--font-sans);
+  letter-spacing: 0em;
+}
+@utility text-body-s {
+  font: 400 0.875rem/1.25rem var(--font-sans);
+  letter-spacing: 0em;
+}
+@utility text-label-m {
+  font: 600 0.875rem/1.25rem var(--font-sans);
+  letter-spacing: 0em;
+}
+@utility text-label-s {
+  font: 600 0.75rem/1rem var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility text-mono-s {
+  font: 500 0.8125rem/1.25rem var(--font-mono);
+  letter-spacing: 0em;
+}

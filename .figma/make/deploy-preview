@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Next.js com output: "export" gera o site estático em out/.
+pnpm run build
+figma make deploy-preview --build-dir out

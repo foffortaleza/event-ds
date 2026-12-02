@@ -1,0 +1,28 @@
+name: Novo componente ou variant
+description: Proponha um componente ou uma variação nova a partir do Figma.
+labels: ["componente"]
+body:
+  - type: input
+    id: figma
+    attributes:
+      label: Link do nó no Figma
+      placeholder: https://www.figma.com/design/gQZ8Ddh0uoVYFqFs5WGHC1/Event-ds?node-id=…
+    validations:
+      required: true
+  - type: textarea
+    id: uso
+    attributes:
+      label: Onde e por que será usado
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Variantes, estados e API esperada
+      description: 'Como na descrição dos componentes no Figma (ex.: `<Badge tone="info">`).'
+      render: tsx
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Acessibilidade
+      description: Elemento semântico, teclado, ARIA, contraste.
